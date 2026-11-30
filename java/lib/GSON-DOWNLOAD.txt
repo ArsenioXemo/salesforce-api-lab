@@ -1,0 +1,33 @@
+SALESFORCE API LAB - DEPENDENCIA JAVA
+====================================
+
+Libreria: Gson
+Version: 2.13.2
+Archivo: gson-2.13.2.jar
+
+Descarga desde Maven Central:
+https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar
+
+Coloca el archivo descargado en:
+java/lib/gson-2.13.2.jar
+
+Desde la raiz del proyecto, en PowerShell:
+
+New-Item -ItemType Directory -Force java/lib
+Invoke-WebRequest -Uri "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar" -OutFile "java/lib/gson-2.13.2.jar"
+
+Compilar:
+javac -cp "java/lib/*" java/Main.java
+
+Ejecutar (Windows):
+java -cp "java;java/lib/*" Main
+
+Ejecutar (Linux/macOS):
+java -cp "java:java/lib/*" Main
+
+Notas:
+- No es necesario instalar Maven.
+- Gson permite interpretar las respuestas JSON de Salesforce.
+- No subir archivos .jar ni .class al repositorio.
+- Configurar el archivo .env local antes de ejecutar.
+- Respetar las politicas de descarga y seguridad de la organizacion.
